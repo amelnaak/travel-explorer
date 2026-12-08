@@ -1,0 +1,50 @@
+
+<div class="page">
+
+  <header class="navbar">
+
+    <a routerLink="/" class="logo">
+      ✈ My travel guide
+    </a>
+
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active"
+         [routerLinkActiveOptions]="{exact:true}">
+        Accueil
+      </a>
+
+      <a routerLink="/destinations" routerLinkActive="active">
+        Destinations
+      </a>
+
+      <a routerLink="/about">À propos</a>
+    </nav>
+
+    <div class="auth-menu">
+
+      <ng-container *ngIf="currentUser; else guest">
+        <span class="welcome">
+          Bonjour, {{ currentUser.displayName || currentUser.email }}
+        </span>
+
+        <button class="logout-btn" (click)="logout()">
+          Logout
+        </button>
+      </ng-container>
+
+      <ng-template #guest>
+        <a routerLink="/login" class="login-btn">
+          Login
+        </a>
+        <a routerLink="/register" class="register-btn">
+          Register
+        </a>
+      </ng-template>
+
+    </div>
+
+  </header>
+
+  <router-outlet></router-outlet>
+
+</div>

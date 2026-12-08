@@ -1,0 +1,174 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #263238;
+  background: #fff;
+}
+
+/* HERO */
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.68), rgba(0,0,0,0.12)),
+    url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1800")
+    center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 650px;
+  color: white;
+}
+
+.eyebrow {
+  color: #10b8b5;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+.hero-text {
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: #10a5a5;
+  color: white;
+  padding: 16px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.primary-btn:hover {
+  background: #087e8b;
+}
+
+/* DESTINATIONS */
+.destinations {
+  padding: 85px 8%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.section-heading > p:last-child {
+  color: #777;
+}
+
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.destination-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.09);
+  transition: transform 0.3s;
+}
+
+.destination-card:hover {
+  transform: translateY(-8px);
+}
+
+.destination-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-content {
+  padding: 22px;
+}
+
+.card-content h3 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.card-content p {
+  color: #777;
+  line-height: 1.6;
+}
+
+/* ABOUT */
+.about {
+  padding: 65px 10%;
+  text-align: center;
+  background: #eef8f7;
+}
+
+.about h2 {
+  font-size: 34px;
+  margin-bottom: 18px;
+}
+
+.about p {
+  max-width: 650px;
+  margin: auto;
+  color: #667;
+  line-height: 1.8;
+}
+
+/* FOOTER */
+.footer {
+  padding: 28px;
+  text-align: center;
+  background: #123c46;
+  color: white;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .destination-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 480px;
+    padding: 50px 7%;
+  }
+
+  .destinations {
+    padding: 60px 6%;
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+  }
+}

@@ -1,0 +1,24 @@
+.about-page {
+  min-height: 70vh;
+  padding: 100px 10%;
+  text-align: center;
+  background: #f3f8fa;
+  color: #263238;
+}
+
+.about-page h1 {
+  color: #087e8b;
+  font-size: 40px;
+  margin-bottom: 30px;
+}
+
+.about-page h2 {
+  margin-top: 40px;
+}
+
+.about-page p {
+  max-width: 750px;
+  margin: 20px auto;
+  line-height: 1.8;
+  font-size: 18px;
+}

@@ -1,0 +1,60 @@
+
+<div class="register-container">
+
+  <h1>Create Your Account</h1>
+  <p>Join My Travel Guide and share your travel experiences!</p>
+
+  <form (ngSubmit)="register()" #registerForm="ngForm">
+
+    <div>
+      <label>Full Name</label>
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="name"
+        placeholder="Enter your name"
+        required>
+    </div>
+
+    <div>
+      <label>Email Address</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Enter your email"
+        required>
+    </div>
+
+    <div>
+      <label>Password</label>
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Enter your password"
+        minlength="6"
+        required>
+    </div>
+
+    <button type="submit" [disabled]="registerForm.invalid">
+      Create Account
+    </button>
+
+  </form>
+
+  <p *ngIf="successMessage" style="color: green">
+    {{ successMessage }}
+  </p>
+
+  <p *ngIf="errorMessage" style="color: red">
+    {{ errorMessage }}
+  </p>
+
+  <p>Already have an account?
+    <a routerLink="/login">Login here</a>
+  </p>
+
+  <a routerLink="/">Back to Home</a>
+
+</div>

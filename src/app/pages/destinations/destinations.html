@@ -1,0 +1,61 @@
+
+<div class="page">
+
+
+  <!-- DESTINATIONS -->
+  <main>
+    <section class="destinations">
+
+      <div class="section-heading">
+        <p class="eyebrow">OUR SELECTION</p>
+
+        <h2>Explore My Destinations</h2>
+
+        <p>
+          Discover the places I've visited around the world.
+        </p>
+      </div>
+
+      <div class="destination-grid">
+
+        <article
+          class="destination-card"
+          *ngFor="let destination of destinations">
+
+          <img
+            [src]="destination.image"
+            [alt]="destination.name">
+
+          <div class="card-content">
+
+            <h3>
+              {{ destination.name }}, {{ destination.country }}
+            </h3>
+
+            <p>
+              Personal rating:
+              {{ destination.rating ?? 'Not rated yet' }}
+            </p>
+
+            <p>
+              Budget:
+              {{ destination.budget ?? 'Not specified' }}
+            </p>
+
+            <p>
+              Visitor remarks: {{ destination.remarks.length }}
+            </p>
+
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 My Travel Guide. All rights reserved.</p>
+  </footer>
+
+</div>

@@ -1,0 +1,108 @@
+
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 30px 15px;
+  background: linear-gradient(135deg, #e0f7fa, #f5f8fa, #d9eeee);
+}
+
+.register-container {
+  width: 100%;
+  max-width: 500px;
+  padding: 45px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(0, 70, 80, 0.15);
+}
+
+.register-container h1 {
+  text-align: center;
+  color: #087e8b;
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.register-container > p {
+  text-align: center;
+  color: #65777d;
+  margin-bottom: 25px;
+}
+
+.register-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.register-container form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.register-container label {
+  color: #263238;
+  font-weight: bold;
+}
+
+.register-container input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd9dc;
+  border-radius: 9px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.register-container input:focus {
+  outline: none;
+  border-color: #087e8b;
+  box-shadow: 0 0 5px rgba(8, 126, 139, 0.3);
+}
+
+.register-container button {
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 30px;
+  background: #087e8b;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.register-container button:hover {
+  background: #065e68;
+}
+
+.register-container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.register-container a {
+  color: #087e8b;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.register-container a:hover {
+  text-decoration: underline;
+}
+
+.register-container > p[style*="green"] {
+  color: green;
+}
+
+.register-container > p[style*="red"] {
+  color: red;
+}
+
+@media (max-width: 500px) {
+  .register-container {
+    padding: 25px;
+  }
+}
