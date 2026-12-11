@@ -130,7 +130,7 @@ html {
 .about {
   padding: 65px 10%;
   text-align: center;
-  background: #eef8f7;
+  background: #ffffff;
 }
 
 .about h2 {
@@ -143,14 +143,6 @@ html {
   margin: auto;
   color: #667;
   line-height: 1.8;
-}
-
-/* FOOTER */
-.footer {
-  padding: 28px;
-  text-align: center;
-  background: #123c46;
-  color: white;
 }
 
 /* RESPONSIVE */

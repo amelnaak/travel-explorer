@@ -20,7 +20,8 @@
 
         <article
           class="destination-card"
-          *ngFor="let destination of destinations">
+          *ngFor="let destination of destinations"
+          [routerLink]="['/details', destination.id]">
 
           <img
             [src]="destination.image"
@@ -43,7 +44,7 @@
             </p>
 
             <p>
-              Visitor remarks: {{ destination.remarks.length }}
+              Visitor remarks: {{ counts()[destination.id] ?? 0 }}
             </p>
 
           </div>
@@ -53,9 +54,6 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <p>© 2026 My Travel Guide. All rights reserved.</p>
-  </footer>
+
 
 </div>

@@ -1,0 +1,25 @@
+.details { max-width: 800px; margin: 0 auto; padding: 24px; }
+.details img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 12px; }
+
+.reviews-header { display: flex; justify-content: space-between; align-items: center; }
+
+.comment-form { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
+.comment-form mat-form-field { width: 100%; }
+
+.review { margin-bottom: 12px; }
+
+.error { color: #c62828; }
+.login-hint { margin: 8px 0; }
+
+/* Couleur des boutons pleins */
+.details button[mat-flat-button] {
+  --mat-button-filled-container-color: #087e8b;
+  --mat-button-filled-label-text-color: #ffffff;
+}
+
+.delete-btn {
+  --mat-button-outlined-label-text-color: #c62828;
+  --mat-button-outlined-outline-color: #c62828;
+  color: #c62828;
+  border-color: #c62828;
+}

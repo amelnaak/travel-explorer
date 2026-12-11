@@ -134,14 +134,6 @@
   border-bottom: 1px solid #edf1f2;
 }
 
-/* FOOTER */
-.footer {
-  padding: 28px;
-  text-align: center;
-  background: #123c46;
-  color: white;
-}
-
 /* RESPONSIVE */
 @media (max-width: 900px) {
   .destination-grid {
@@ -173,3 +165,6 @@
     font-size: 30px;
   }
 }
+  .destination-card {
+    cursor: pointer;
+  }

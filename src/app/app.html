@@ -24,7 +24,7 @@
 
       <ng-container *ngIf="currentUser; else guest">
         <span class="welcome">
-          Bonjour, {{ currentUser.displayName || currentUser.email }}
+          Hello, {{ currentUser.displayName || currentUser.email }}
         </span>
 
         <button class="logout-btn" (click)="logout()">
@@ -46,5 +46,9 @@
   </header>
 
   <router-outlet></router-outlet>
+
+  <footer class="footer">
+    <p>© 2026 My Travel Guide. All rights reserved.</p>
+  </footer>
 
 </div>

@@ -125,3 +125,10 @@
     font-size: 14px;
   }
 }
+
+.footer {
+    padding: 28px;
+    text-align: center;
+    background: #123c46;
+    color: white;
+  }

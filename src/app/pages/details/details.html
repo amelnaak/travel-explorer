@@ -1,1 +1,75 @@
-<p>details works!</p>
+<main class="details">
+  <a routerLink="/destinations">← Retour aux destinations</a>
+
+  @if (destination) {
+    <img [src]="destination.image" [alt]="destination.name">
+    <h2>{{ destination.name }}, {{ destination.country }}</h2>
+
+    <div class="reviews-header">
+      <h3>Avis des visiteurs</h3>
+
+      @if (user()) {
+        <button type="button" mat-flat-button (click)="toggleForm()">
+          {{ showForm() ? 'Cancel' : 'Add a comment' }}
+        </button>
+      }
+    </div>
+
+    @if (authReady() && !user()) {
+      <p class="login-hint">
+        <a routerLink="/login">Log in</a> to add a comment.
+      </p>
+    }
+
+    @if (user() && showForm()) {
+      <form class="comment-form" [formGroup]="form" (ngSubmit)="addComment()">
+        <mat-form-field appearance="outline">
+          <mat-label>Your comment</mat-label>
+          <textarea matInput rows="4" formControlName="comment"></textarea>
+          @if (form.controls.comment.hasError('required')) {
+            <mat-error>The comment is required.</mat-error>
+          } @else if (form.controls.comment.hasError('minlength')) {
+            <mat-error>At least 3 characters.</mat-error>
+          } @else if (form.controls.comment.hasError('maxlength')) {
+            <mat-error>500 characters maximum.</mat-error>
+          }
+        </mat-form-field>
+
+        @if (formError()) {
+          <small class="error">{{ formError() }}</small>
+        }
+
+        <button type="submit" mat-flat-button [disabled]="form.invalid || sending()">
+          {{ sending() ? 'Sending...' : 'Send' }}
+        </button>
+      </form>
+    }
+
+    @if (loading()) {
+      <p>Chargement...</p>
+    } @else if (errorMessage()) {
+      <p>{{ errorMessage() }}</p>
+    } @else if (reviews().length === 0) {
+      <p>Aucun avis pour le moment.</p>
+    } @else {
+      @for (r of reviews(); track r.id) {
+        <mat-card class="review" appearance="outlined">
+          <mat-card-header>
+            <mat-card-title>{{ r.userName }}</mat-card-title>
+            <mat-card-subtitle>{{ r.date }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p>{{ r.comment }}</p>
+          </mat-card-content>
+          @if (user()?.uid === r.userId) {
+            <mat-card-actions>
+              <button type="button" mat-stroked-button class="delete-btn" (click)="deleteComment(r.id)">Delete</button>
+            </mat-card-actions>
+          }
+        </mat-card>
+      }
+    }
+  } @else {
+    <p>Destination introuvable.</p>
+  }
+</main>
