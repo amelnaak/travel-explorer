@@ -1,8 +1,5 @@
-
 <div class="page">
 
-
-  <!-- DESTINATIONS -->
   <main>
     <section class="destinations">
 
@@ -18,16 +15,17 @@
 
       <div class="destination-grid">
 
-        <article
+        <mat-card
           class="destination-card"
           *ngFor="let destination of destinations"
           [routerLink]="['/details', destination.id]">
 
           <img
+            mat-card-image
             [src]="destination.image"
             [alt]="destination.name">
 
-          <div class="card-content">
+          <mat-card-content class="card-content">
 
             <h3>
               {{ destination.name }}, {{ destination.country }}
@@ -47,13 +45,11 @@
               Visitor remarks: {{ counts()[destination.id] ?? 0 }}
             </p>
 
-          </div>
-        </article>
+          </mat-card-content>
+        </mat-card>
 
       </div>
     </section>
   </main>
-
-
 
 </div>

@@ -1,6 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { MatCardModule } from '@angular/material/card';
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../../firebase';
 import { Destination, DESTINATIONS } from '../../data/destinations.data';
@@ -8,7 +9,7 @@ import { Destination, DESTINATIONS } from '../../data/destinations.data';
 @Component({
   selector: 'app-destinations',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, MatCardModule],
   templateUrl: './destinations.html',
   styleUrl: './destinations.css'
 })

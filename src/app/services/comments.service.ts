@@ -1,9 +1,10 @@
-
 import { Injectable } from '@angular/core';
 
 import {
   collection,
   addDoc,
+  deleteDoc,
+  doc,
   getDocs,
   query,
   where,
@@ -29,7 +30,6 @@ export class CommentsService {
 
   // Add a new comment to Firestore
   async addComment(newComment: Omit<Comment, 'id' | 'createdAt'>) {
-
     const commentsCollection = collection(db, 'comments');
 
     return await addDoc(commentsCollection, {
@@ -40,7 +40,6 @@ export class CommentsService {
 
   // Get comments for one destination
   async getComments(destinationId: number): Promise<Comment[]> {
-
     const commentsCollection = collection(db, 'comments');
 
     const commentsQuery = query(
@@ -54,5 +53,10 @@ export class CommentsService {
       id: document.id,
       ...document.data()
     } as Comment));
+  }
+
+  // Delete a comment by its id
+  async deleteComment(id: string) {
+    await deleteDoc(doc(db, 'comments', id));
   }
 }

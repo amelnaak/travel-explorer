@@ -1,36 +1,27 @@
-
-<div class="login-container">
+<mat-card class="login-container">
 
   <h1>Welcome Back!</h1>
   <p>Sign in to My Travel Guide</p>
 
   <form (ngSubmit)="login()">
 
-    <label>Email Address</label>
-    <input
-      type="email"
-      name="email"
-      [(ngModel)]="email"
-      placeholder="Enter your email"
-      required
-    >
+    <mat-form-field appearance="outline">
+      <mat-label>Email Address</mat-label>
+      <input matInput type="email" name="email" [(ngModel)]="email" required>
+    </mat-form-field>
 
-    <label>Password</label>
-    <input
-      type="password"
-      name="password"
-      [(ngModel)]="password"
-      placeholder="Enter your password"
-      required
-    >
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" name="password" [(ngModel)]="password" required>
+    </mat-form-field>
 
-    <button type="submit">Login</button>
+    <button mat-flat-button type="submit" class="submit-btn">Login</button>
 
   </form>
 
-  <p *ngIf="errorMessage" class="error">
-    {{ errorMessage }}
-  </p>
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
 
   <p>
     Don't have an account?
@@ -39,4 +30,4 @@
 
   <a routerLink="/">Back to Home</a>
 
-</div>
+</mat-card>

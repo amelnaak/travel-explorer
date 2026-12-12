@@ -1,4 +1,3 @@
-
 :host {
   display: flex;
   justify-content: center;
@@ -33,54 +32,25 @@
 .register-container form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 4px;
 }
 
-.register-container form > div {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.register-container label {
-  color: #263238;
-  font-weight: bold;
-}
-
-.register-container input {
+.register-container mat-form-field {
   width: 100%;
-  padding: 14px;
-  border: 1px solid #cbd9dc;
-  border-radius: 9px;
-  font-size: 15px;
-  box-sizing: border-box;
 }
 
-.register-container input:focus {
-  outline: none;
-  border-color: #087e8b;
-  box-shadow: 0 0 5px rgba(8, 126, 139, 0.3);
-}
-
-.register-container button {
-  padding: 14px;
+.submit-btn {
+  --mat-button-filled-container-color: #087e8b;
+  --mat-button-filled-label-text-color: #ffffff;
+  height: 50px;
   margin-top: 10px;
-  border: none;
   border-radius: 30px;
-  background: #087e8b;
-  color: white;
   font-size: 17px;
   font-weight: bold;
-  cursor: pointer;
 }
 
-.register-container button:hover {
-  background: #065e68;
-}
-
-.register-container button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.submit-btn:hover:not(:disabled) {
+  --mat-button-filled-container-color: #065e68;
 }
 
 .register-container a {
@@ -93,11 +63,11 @@
   text-decoration: underline;
 }
 
-.register-container > p[style*="green"] {
+.register-container > p.success {
   color: green;
 }
 
-.register-container > p[style*="red"] {
+.register-container > p.error {
   color: red;
 }
 

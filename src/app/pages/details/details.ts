@@ -5,12 +5,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { addDoc, collection, deleteDoc, doc, getDocs, query, serverTimestamp, where } from 'firebase/firestore';
 import { onAuthStateChanged, Unsubscribe, User } from 'firebase/auth';
-import { auth, db } from '../../firebase';
+import { auth } from '../../firebase';
 import { Destination, DESTINATIONS } from '../../data/destinations.data';
-
-const COLLECTION = 'comments';
+import { CommentsService } from '../../services/comments.service';
 
 interface Review {
   id: string;
@@ -49,7 +47,10 @@ export class Details implements OnInit, OnDestroy {
 
   private unsubscribeAuth?: Unsubscribe;
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(
+    private route: ActivatedRoute,
+    private commentsService: CommentsService
+  ) {}
 
   async ngOnInit() {
     this.unsubscribeAuth = onAuthStateChanged(auth, (u) => {
@@ -75,17 +76,15 @@ export class Details implements OnInit, OnDestroy {
     this.errorMessage.set('');
 
     try {
-      const q = query(collection(db, COLLECTION), where('destinationId', '==', this.destination.id));
-      const snapshot = await getDocs(q);
+      const comments = await this.commentsService.getComments(this.destination.id);
 
-      const list: Review[] = snapshot.docs.map(d => {
-        const data = d.data();
-        const created = data['createdAt']?.toDate?.() as Date | undefined;
+      const list: Review[] = comments.map(c => {
+        const created = c.createdAt?.toDate();
         return {
-          id: d.id,
-          userId: data['userId'] ?? '',
-          userName: data['userName'] ?? 'Anonyme',
-          comment: data['comment'] ?? '',
+          id: c.id ?? '',
+          userId: c.userId ?? '',
+          userName: c.userName ?? 'Anonyme',
+          comment: c.comment ?? '',
           date: created ? created.toLocaleDateString('fr-FR') : '',
           time: created ? created.getTime() : 0,
         };
@@ -117,12 +116,11 @@ export class Details implements OnInit, OnDestroy {
     this.formError.set('');
 
     try {
-      await addDoc(collection(db, COLLECTION), {
-        comment: text,
-        createdAt: serverTimestamp(),
+      await this.commentsService.addComment({
         destinationId: this.destination.id,
         userId: user.uid,
         userName: user.displayName || 'User',
+        comment: text,
       });
 
       this.form.reset();
@@ -140,7 +138,7 @@ export class Details implements OnInit, OnDestroy {
     if (!confirm('Delete this comment?')) return;
 
     try {
-      await deleteDoc(doc(db, COLLECTION, id));
+      await this.commentsService.deleteComment(id);
       await this.loadReviews();
     } catch (error) {
       console.error(error);

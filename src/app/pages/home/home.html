@@ -1,9 +1,5 @@
-
 <div class="page">
 
-
-
-  <!-- Bannière principale -->
   <main>
     <section class="hero">
       <div class="hero-content">
@@ -15,13 +11,12 @@
           i am sharing with you the best cities I've visited
         </p>
 
-        <a href="#destinations" class="primary-btn">
+        <a mat-flat-button href="#destinations" class="primary-btn">
           Discover destinations
         </a>
       </div>
     </section>
 
-    <!-- Destinations -->
     <section class="destinations" id="destinations">
       <div class="section-heading">
         <p class="eyebrow">OUR SELECTIONS</p>
@@ -31,107 +26,20 @@
 
       <div class="destination-grid">
 
-        <article class="destination-card">
-          <img
-            src="/images/tickejda.jfif"
-            alt="Ma destination">
-          <div class="card-content">
-            <h3>tickejda algeria</h3>
-            <p></p>
-          </div>
-        </article>
-
-        <article class="destination-card">
-          <img
-            src="/images/paris.jpg"
-            alt="Ma destination">
-          <div class="card-content">
-            <h3>paris france</h3>
-            <p></p>
-          </div>
-        </article>
-
-        <article class="destination-card">
-          <img
-            src="/images/barcelona.jpg"
-            alt="Ma destination">
-          <div class="card-content">
-            <h3>barcelona espagne</h3>
-            <p></p>
-          </div>
-        </article>
-
-
-        <article class="destination-card">
-          <img
-            src="/images/como.jpg"
-            alt="Ma destination">
-          <div class="card-content">
-            <h3>como Italy</h3>
-            <p></p>
-          </div>
-        </article>
-
-
-        <article class="destination-card">
-          <img
-            src="/images/helsinki.jpg"
-            alt="Ma destination">
-          <div class="card-content">
-            <h3>Helsinki Finlande</h3>
-            <p></p>
-          </div>
-        </article>
-
-
-        <article class="destination-card">
-          <img
-            src="/images/milan.jpg"
-            alt="Ma destination">
-          <div class="card-content">
-            <h3>milan Italy</h3>
-            <p></p>
-          </div>
-        </article>
-
-
-        <article class="destination-card">
-          <img
-            src="/images/monaco.jpg"
-            alt="Ma destination">
-          <div class="card-content">
-            <h3>monaco</h3>
-            <p></p>
-          </div>
-        </article>
-
-        <article class="destination-card">
-          <img
-            src="/images/rovaniemi.jpg"
-            alt="Ma destination">
-          <div class="card-content">
-            <h3>rovaniemi Finlande</h3>
-            <p></p>
-          </div>
-        </article>
-
-
-        <article class="destination-card">
-          <img
-            src="/images/venice.jpg"
-            alt="Ma destination">
-          <div class="card-content">
-            <h3>venice</h3>
-            <p></p>
-          </div>
-        </article>
+        @for (d of featured; track d.id) {
+          <mat-card class="destination-card" [routerLink]="['/details', d.id]">
+            <img mat-card-image [src]="d.image" [alt]="d.name">
+            <mat-card-content class="card-content">
+              <h3>{{ d.name }}, {{ d.country }}</h3>
+            </mat-card-content>
+          </mat-card>
+        }
 
       </div>
     </section>
 
-    <!-- À propos -->
     <section class="about" id="about">
-      <h2>The world is waiting for you. </h2>
+      <h2>The world is waiting for you.</h2>
       <p>
         Travel Explorer helps you discover new destinations
         and new cultures.

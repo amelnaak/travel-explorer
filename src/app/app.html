@@ -1,49 +1,25 @@
-
 <div class="page">
 
-  <header class="navbar">
-
-    <a routerLink="/" class="logo">
-      ✈ My travel guide
-    </a>
+  <mat-toolbar class="navbar">
+    <a routerLink="/" class="logo">✈ My travel guide</a>
 
     <nav class="nav-links">
-      <a routerLink="/" routerLinkActive="active"
-         [routerLinkActiveOptions]="{exact:true}">
-        Accueil
-      </a>
-
-      <a routerLink="/destinations" routerLinkActive="active">
-        Destinations
-      </a>
-
-      <a routerLink="/about">À propos</a>
+      <a mat-button routerLink="/" routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a mat-button routerLink="/destinations" routerLinkActive="active">Destinations</a>
+      <a mat-button routerLink="/about" routerLinkActive="active">About</a>
     </nav>
 
     <div class="auth-menu">
-
-      <ng-container *ngIf="currentUser; else guest">
-        <span class="welcome">
-          Hello, {{ currentUser.displayName || currentUser.email }}
-        </span>
-
-        <button class="logout-btn" (click)="logout()">
-          Logout
-        </button>
-      </ng-container>
-
-      <ng-template #guest>
-        <a routerLink="/login" class="login-btn">
-          Login
-        </a>
-        <a routerLink="/register" class="register-btn">
-          Register
-        </a>
-      </ng-template>
-
+      @if (currentUser(); as user) {
+        <span class="welcome">Hello, {{ user.displayName || user.email }}</span>
+        <button mat-flat-button type="button" class="logout-btn" (click)="logout()">Logout</button>
+      } @else {
+        <a mat-flat-button routerLink="/login" class="login-btn">Login</a>
+        <a mat-flat-button routerLink="/register" class="register-btn">Register</a>
+      }
     </div>
-
-  </header>
+  </mat-toolbar>
 
   <router-outlet></router-outlet>
 

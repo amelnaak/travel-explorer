@@ -1,8 +1,10 @@
-
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 import {
   createUserWithEmailAndPassword,
@@ -14,7 +16,7 @@ import { auth } from '../../firebase';
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, MatButtonModule, MatCardModule, MatFormFieldModule, MatInputModule],
   templateUrl: './register.html',
   styleUrl: './register.css'
 })
@@ -24,8 +26,8 @@ export class Register {
   email = '';
   password = '';
 
-  errorMessage = '';
-  successMessage = '';
+  errorMessage = signal('');
+  successMessage = signal('');
 
   constructor(private router: Router) {}
 
@@ -33,8 +35,8 @@ export class Register {
 
     console.log('1 - Register function started');
 
-    this.errorMessage = '';
-    this.successMessage = '';
+    this.errorMessage.set('');
+    this.successMessage.set('');
 
     try {
 
@@ -52,7 +54,7 @@ export class Register {
         displayName: this.name
       });
 
-      this.successMessage = 'Account created successfully!';
+      this.successMessage.set('Account created successfully!');
 
       console.log('4 - Registration successful');
 
@@ -62,8 +64,23 @@ export class Register {
 
       console.error('Firebase registration error:', error);
 
-      this.errorMessage = error.message;
+            this.errorMessage.set(this.getErrorMessage(error.code));
 
+    }
+  }
+
+    private getErrorMessage(code: string): string {
+    switch (code) {
+      case 'auth/invalid-email':
+        return 'Please enter a valid email address.';
+      case 'auth/email-already-in-use':
+        return 'An account already exists with this email.';
+      case 'auth/weak-password':
+        return 'The password must be at least 6 characters long.';
+      case 'auth/network-request-failed':
+        return 'Network error. Please check your connection.';
+      default:
+        return 'Something went wrong. Please try again.';
     }
   }
 }

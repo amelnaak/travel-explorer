@@ -1,4 +1,3 @@
-
 * {
   margin: 0;
   padding: 0;
@@ -54,18 +53,17 @@ html {
 }
 
 .primary-btn {
-  display: inline-block;
-  background: #10a5a5;
-  color: white;
-  padding: 16px 28px;
+  --mat-button-filled-container-color: #10a5a5;
+  --mat-button-filled-label-text-color: #ffffff;
+  height: 54px;
+  padding: 0 28px;
   border-radius: 30px;
-  text-decoration: none;
   font-weight: bold;
   transition: background 0.3s;
 }
 
 .primary-btn:hover {
-  background: #087e8b;
+  --mat-button-filled-container-color: #087e8b;
 }
 
 /* DESTINATIONS */
@@ -97,6 +95,7 @@ html {
   background: white;
   border-radius: 15px;
   overflow: hidden;
+  cursor: pointer;
   box-shadow: 0 5px 25px rgba(0,0,0,0.09);
   transition: transform 0.3s;
 }
@@ -112,18 +111,13 @@ html {
   display: block;
 }
 
-.card-content {
+.destination-card .card-content {
   padding: 22px;
 }
 
 .card-content h3 {
   font-size: 21px;
   margin-bottom: 10px;
-}
-
-.card-content p {
-  color: #777;
-  line-height: 1.6;
 }
 
 /* ABOUT */

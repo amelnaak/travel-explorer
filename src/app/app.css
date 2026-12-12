@@ -1,11 +1,6 @@
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 .navbar {
+  --mat-toolbar-container-background-color: #fff;
+  --mat-toolbar-container-text-color: #263238;
   width: 100%;
   min-height: 85px;
   padding: 15px 7%;
@@ -13,8 +8,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 25px;
-  background: #fff;
-  box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
   position: relative;
   z-index: 1000;
 }
@@ -30,29 +24,27 @@
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 10px;
 }
 
 .nav-links a {
-  color: #263238;
-  text-decoration: none;
+  --mat-button-text-label-text-color: #263238;
   font-size: 16px;
   font-weight: 600;
-  transition: color 0.3s;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-  color: #0ba5a5;
+  --mat-button-text-label-text-color: #0ba5a5;
 }
 
-.nav-user {
+.auth-menu {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.welcome-user {
+.welcome {
   color: #087e8b;
   font-weight: bold;
   font-size: 15px;
@@ -61,29 +53,26 @@
 .login-btn,
 .register-btn,
 .logout-btn {
-  padding: 12px 23px;
-  border: none;
+  --mat-button-filled-container-shape: 30px;
   border-radius: 30px;
   font-size: 15px;
   font-weight: bold;
-  text-decoration: none;
-  cursor: pointer;
   transition: 0.3s;
 }
 
 .login-btn {
-  background: #087e8b;
-  color: white;
+  --mat-button-filled-container-color: #087e8b;
+  --mat-button-filled-label-text-color: #ffffff;
 }
 
 .register-btn {
-  background: #e8f7f7;
-  color: #087e8b;
+  --mat-button-filled-container-color: #e8f7f7;
+  --mat-button-filled-label-text-color: #087e8b;
 }
 
 .logout-btn {
-  background: #263238;
-  color: white;
+  --mat-button-filled-container-color: #263238;
+  --mat-button-filled-label-text-color: #ffffff;
 }
 
 .login-btn:hover,
@@ -103,32 +92,22 @@
   .nav-links {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
   }
 
-  .nav-user {
+  .auth-menu {
     flex-wrap: wrap;
     justify-content: center;
   }
 }
 
 @media (max-width: 500px) {
-  .logo {
-    font-size: 23px;
-  }
-
-  .nav-links {
-    gap: 15px;
-  }
-
-  .nav-links a {
-    font-size: 14px;
-  }
+  .logo { font-size: 23px; }
+  .nav-links a { font-size: 14px; }
 }
 
 .footer {
-    padding: 28px;
-    text-align: center;
-    background: #123c46;
-    color: white;
-  }
+  padding: 28px;
+  text-align: center;
+  background: #123c46;
+  color: white;
+}
